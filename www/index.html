@@ -27,7 +27,7 @@
 --ink:light-dark(#15171c,#eceef3);--ink2:light-dark(#5b606d,#9da3b0);--line:light-dark(#e1e3ea,#2b2f39);
 --acc:light-dark(#3037c4,#9196ff);--acc-ink:light-dark(#ffffff,#0e1030);--accsoft:light-dark(#e6e7fb,#252950);--bad:light-dark(#b42318,#ff8a7a);
 --c1:light-dark(#257de0,#338ced);--c2:light-dark(#f47230,#e76624);--c3:light-dark(#00b894,#00a888);--c4:light-dark(#f2a600,#d28e05);
---c5:light-dark(#ee7fac,#e24d8b);--c6:light-dark(#008a17,#0aac23);--c7:light-dark(#6a4ce2,#9887ef);--c8:light-dark(#ec4647,#eb6263)}
+--c5:light-dark(#ee7fac,#e24d8b);--c6:light-dark(#008a17,#0aac23);--c7:light-dark(#6a4ce2,#9887ef);--sunrise:light-dark(#e8701a,#e27a32);--sunset:light-dark(#4a36b0,#9a88f0);--c8:light-dark(#ec4647,#eb6263)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -418,6 +418,12 @@ details.card[open]>summary{margin-bottom:8px}
 .dsec .add .ibtn{width:40px;height:40px}
 .dsec textarea{min-height:84px;overflow:hidden}
 .addb{background:var(--acc);color:var(--acc-ink)}
+.sctl{display:flex;gap:6px;align-items:center;min-width:0}
+.sctl>.seg{flex:1;min-width:0}
+.sctl.isna>.seg{opacity:.4}
+.nab{flex:none;min-height:40px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--ink2);font:inherit;font-size:14px;font-weight:600}
+.nab.on{background:var(--ink2);border-color:var(--ink2);color:var(--bg)}
+.lsort{border:0;background:none;color:var(--ink2);font:inherit;font-size:13px;padding:8px 10px;text-align:left;display:flex;gap:6px;align-items:center}
 .bed{position:fixed;inset:0;z-index:90;background:#000;color:#8d9097;overflow:auto;-webkit-user-select:none;user-select:none}
 .bed[hidden]{display:none}
 html.bedside body{overflow:hidden;background:#000}
@@ -447,7 +453,17 @@ html.bedside body{overflow:hidden;background:#000}
 .csess{margin:0;flex:1 1 220px}
 .csess .dot{margin-right:6px}
 .crow{padding-right:8px}
-.cctl{display:flex;align-items:center;gap:6px;flex:none}
+.cctl{display:flex;align-items:center;gap:8px;flex:none}
+.sbtn{width:46px;height:46px;border-radius:50%;border:2px solid currentColor;background:none;display:grid;place-items:center;padding:0;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation;transition:background-color .15s,color .15s}
+.sbtn .ic{width:24px;height:24px;stroke-width:2}
+.sbtn.s0{color:var(--sunrise)}.sbtn.s1{color:var(--sunset)}
+.sbtn:not(.on){opacity:.55}
+.sbtn.on.s0{background:var(--sunrise);border-color:var(--sunrise);color:#fff}
+.sbtn.on.s1{background:var(--sunset);border-color:var(--sunset);color:light-dark(#fff,#140f2e)}
+.sbtn.pop{animation:cbump .32s cubic-bezier(.34,1.56,.64,1)}
+.ctot{display:flex;gap:14px;margin:0;color:var(--ink2);font-size:14px}
+.ctot span{display:inline-flex;align-items:center;gap:6px}
+.cdet{color:var(--ink2)}
 .cctl .ibtn{width:40px;height:40px;border-radius:50%}
 .cdec{background:var(--bg);color:var(--ink)}
 .cdec:disabled{opacity:.35}
@@ -617,7 +633,7 @@ l:'<svg class="ic" viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>'
 r:'<svg class="ic" viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>',
 up:'<svg class="ic" viewBox="0 0 24 24"><path d="M6 14.5l6-6 6 6"/></svg>',
 plus:'<svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
-tick:'<svg class="ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',minus:'<svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14"/></svg>',
+tick:'<svg class="ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',sunrise:'<svg class="ic" viewBox="0 0 24 24"><path d="M3 19h18M7 19a5 5 0 0 1 10 0M12 4v5M9.5 6.5L12 4l2.5 2.5M4.6 12.6l1.5 1.1M19.4 12.6l-1.5 1.1"/></svg>',sunset:'<svg class="ic" viewBox="0 0 24 24"><path d="M3 19h18M7 19a5 5 0 0 1 10 0M12 9V4M9.5 6.5L12 9l2.5-2.5M4.6 12.6l1.5 1.1M19.4 12.6l-1.5 1.1"/></svg>',minus:'<svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14"/></svg>',
 grip:'<svg class="ic" viewBox="0 0 24 24"><path d="M5 9h14M5 15h14"/></svg>'};
 
 /* ---------- old list kinds, only used to convert lists made before list types existed ---------- */
@@ -656,7 +672,7 @@ if(!l.c)l.c=[1,2,3,5,7,6,8,4][n%8];l.rate=[0,5,10].includes(+l.rate)?+l.rate:0;i
 l.tabs=Array.isArray(l.tabs)?l.tabs.filter(t=>t&&t.id):[];l.tabs.forEach((t,k)=>{t.name=t.name||'Tab';t.c=+t.c||((k%8)+1)});
 l.done=l.done&&typeof l.done==='object'?l.done:{};if(!['tab','strike'].includes(l.done.mode))l.done.mode='tab';l.done.name=l.done.name||'Done';l.done.c=+l.done.c||6;
 l.states=l.states&&typeof l.states==='object'?l.states:{};l.states.todo=l.states.todo||'To do';l.states.done=l.states.done||'Done';
-l.shared=!!l.shared;l.sess=Array.isArray(l.sess)&&l.sess.length===2?l.sess.map((x,k)=>String(x||'').trim()||['Morning','Evening'][k]):['Morning','Evening'];if(l.type==='count')l.rate=0;
+l.shared=!!l.shared;if(l.type==='count')l.items.forEach(i=>{if(i.w&&typeof i.w!=='object')i.w={}});l.sess=Array.isArray(l.sess)&&l.sess.length===2?l.sess.map((x,k)=>String(x||'').trim()||['Morning','Evening'][k]):['Morning','Evening'];if(l.type==='count')l.rate=0;
 if(l.type==='archive'&&l.items.some(it=>it.done==null)){l.items.forEach(it=>{if(it.done==null)it.done=!!it.d});migrated.add(id)}});
 c.listOrder=(Array.isArray(c.listOrder)?c.listOrder:[]).filter(id=>st.lists[id]);
 for(const id of Object.keys(st.lists))if(!c.listOrder.includes(id))c.listOrder.push(id);
@@ -703,7 +719,7 @@ mkList('presents','Present ideas','ordered',5,0,'tab',[['Mum',5],['Dad',1],['Sam
 mkList('shiny','Shiny hunts','tick',7,0,'tab',[['Scarlet',2],['Violet',7],['Legends: Z-A',3]],[['Ralts','Masuda method · 1,840 encounters','',dt(2,11),'',1,0],['Gible','Masuda method','',dt(7,28),'',1,0],['Larvitar','Mass outbreaks','','','',0,1],['Eevee','Mass outbreaks','',dt(4,3),'',1,1],['Dratini','Respawns','',dt(11,4),'',1,2],['Beldum','Respawns · 950 so far','','','',0,2]],{mode:'tab',name:'Caught',c:6});
 mkList('walks','Spotted on walks','count',6,0,'tab',[['Birds',6],['Mammals',2]],[['Robin','','','','',0,0],['Grey heron','','','','',0,0],['Red kite','','','','',0,0],['Roe deer','','','','',0,1],['Hedgehog','','','','',0,1]]);
 {const W=st.lists.walks;W.sess=['Morning','Evening'];const odds=[[.8,.55],[.35,.2],[.25,.3],[.12,.4],[.01,.3]];
-for(let n=0;n<120;n++){const k=addDays(today,-n);W.items.forEach((it,i)=>{const v=[0,1].map(x=>rnd()<odds[i][x]?1+Math.floor(rnd()*(i?2:4)):0);if(v[0]||v[1])(it.c=it.c||{})[k]=v})}}
+for(let n=0;n<120;n++){const k=addDays(today,-n);W.items.forEach((it,i)=>{const v=[0,1].map(x=>rnd()<odds[i][x]?1:0);if(v[0]||v[1])(it.c=it.c||{})[k]=v})}}
 mkList('places','Places to visit','tick',3,0,'tab',[],[['Isle of Skye'],['Northumberland coast','Dark sky park too'],['Edinburgh in August','','',dt(8,15),'',1]],{mode:'strike',name:'Done',c:6});
 st.todos.items=[['Renew railcard',false],['Order printer ink',false],['Return library books',true],['Sort out photos from summer',false],['Book winter tyres check',false]].map(([x,dd])=>({id:uid(),x,d:dd}));
 const ci=(rs,n)=>Object.fromEntries(rs.map((r,i)=>[p2(i+1),{r,n:n?.[i]||''}]));
@@ -724,11 +740,12 @@ const trk=id=>S.config.trackers.find(t=>t.id===id);
 const dayGet=k=>S.months[k.slice(0,7)]?.days?.[k]||null;
 function dayEnsure(k){const mk=k.slice(0,7);const m=S.months[mk]||(S.months[mk]={days:{}});m.days=m.days||{};return m.days[k]||(m.days[k]={s:{},n:'',t:[]})}
 function dayDone(k){const mk=k.slice(0,7),d=S.months[mk]?.days?.[k];if(d)d.u=Date.now();save('months/'+mk)}
-const val=(d,t)=>d?.s?.[t.id]??null;
+const val=(d,t)=>{const v=d?.s?.[t.id];return v==null||v==='na'?null:v};
+const isNA=(d,t)=>d?.s?.[t.id]==='na';
 const hasEntry=d=>!!d&&(Object.keys(d.s||{}).length>0||!!(d.n||'').trim()||!!(d.h&&Object.keys(d.h).length));
 function norm(t,v){if(v==null||v==='')return null;if(t.type==='check')return v?1:0;if(t.type==='scale')return Math.max(0,Math.min(1,v/(t.max||5)));if(t.target)return Math.max(0,Math.min(1,v/t.target));return v>0?1:0}
 function good(t,v,th){if(v==null)return false;if(t.type==='check')return v===true;if(th!=null&&th!=='')return v>=+th;if(t.type==='scale')return v>=Math.ceil((t.max||5)*0.7);return t.target?v>=t.target:v>0}
-function dayScore(d){if(!d)return null;const ts=trks();if(!ts.some(t=>val(d,t)!=null))return null;let s=0,n=0;for(const t of ts){let x=norm(t,val(d,t));if(x==null&&t.type==='scale')x=0;if(x!=null){s+=x;n++}}return n?s/n:null}
+function dayScore(d){if(!d)return null;const ts=trks();if(!ts.some(t=>val(d,t)!=null))return null;let s=0,n=0;for(const t of ts){if(isNA(d,t))continue;let x=norm(t,val(d,t));if(x==null&&t.type==='scale')x=0;if(x!=null){s+=x;n++}}return n?s/n:null}
 function fmtVal(t,v){if(v==null)return 'not logged';if(t.type==='check')return v?'yes':'no';if(t.type==='scale')return `${v} of ${t.max}`;return `${fmtNum(v)}${t.unit?' '+t.unit:''}`}
 function eachDay(from,to,fn){for(let k=from;k<=to;k=addDays(k,1))fn(k)}
 function earliest(){let e=null;for(const m of Object.values(S.months))for(const k of Object.keys(m.days||{}))if(!e||k<e)e=k;return e}
@@ -765,7 +782,7 @@ let localFirst=0;
 function saveLocal(){if(!localT)localFirst=Date.now();clearTimeout(localT);localT=setTimeout(saveLocalNow,Date.now()-localFirst>1500?0:300)}
 function saveMeta(){meta.dirty=[...dirty];store.set(K.meta,meta)}
 function saveCfg(){store.set(K.set,cfg)}
-function save(path){
+function save(path){if(path.startsWith('lists/'))noteUse(path.slice(6));
 if(mode==='example'||mode==='loading'||!S)return;
 const now=Date.now();
 if(path==='meta/config')S.config.u=now;else if(path==='meta/todos')S.todos.u=now;else if(path==='meta/work')S.work.u=now;else if(path.startsWith('lists/')&&S.lists[path.slice(6)])S.lists[path.slice(6)].u=now;
@@ -1025,10 +1042,11 @@ grow($('#note',el));sortable($('.todo',el),ids=>reorderDay(k,ids))}
 function grow(t){if(!t)return;t.style.height='auto';t.style.height=Math.max(t.scrollHeight+2,84)+'px'}
 function carryBtn(carry,k){return `<button class="btn carry" data-a="carry" data-k="${carry.k}" data-to="${k}">Bring over ${plural(carry.items.length,'unfinished to-do')} from ${carry.k===addDays(k,-1)?'yesterday':WDL[parseK(carry.k).getDay()]}</button>`}
 function refreshDay(){if(ui.tab==='calendar'){renderCal();renderDay()}else render()}
-function scoreRow(t,d){const v=val(d,t),dk=t.c===4?' dk':'',nm=esc(t.name),id=esc(t.id);let ctl='';
+function scoreRow(t,d){const v=val(d,t),na=isNA(d,t),dk=t.c===4?' dk':'',nm=esc(t.name),id=esc(t.id);let ctl='';const nab=`<button class="nab${na?' on':''}" data-a="score" data-t="${id}" data-v="na" aria-pressed="${na}" aria-label="${nm}: not applicable">n/a</button>`;
 if(t.type==='scale')ctl=`<div class="seg${dk}${(t.max||5)>5?' ten':''}" style="--tc:var(--c${t.c})" role="group" aria-label="${nm}">${range(1,t.max||5).map(i=>`<button data-a="score" data-t="${id}" data-v="${i}" class="${v===i?'on':''}" aria-pressed="${v===i}">${i}</button>`).join('')}</div>`;
 else if(t.type==='check')ctl=`<div class="seg yn${dk}" style="--tc:var(--c${t.c})" role="group" aria-label="${nm}"><button data-a="score" data-t="${id}" data-v="n" class="${v===false?'on':''}" aria-pressed="${v===false}">No</button><button data-a="score" data-t="${id}" data-v="y" class="${v===true?'on':''}" aria-pressed="${v===true}">Yes</button></div>`;
 else ctl=`<div class="num"><button class="ibtn" data-a="numstep" data-t="${id}" data-d="-1" aria-label="Less ${nm}">−</button><input id="num-${id}" data-in="num" data-t="${id}" type="number" inputmode="decimal" step="${t.step||0.5}" min="0" value="${v??''}" placeholder="–" aria-label="${nm}${t.unit?' in '+esc(t.unit):''}"><button class="ibtn" data-a="numstep" data-t="${id}" data-d="1" aria-label="More ${nm}">+</button><span class="unit">${esc(t.unit||'')}${t.target?` <span class="muted">/ ${fmtNum(t.target)}</span>`:''}</span></div>`;
+if(t.type==='scale'||t.type==='check')ctl=`<div class="sctl${na?' isna':''}">${ctl}${nab}</div>`;
 return `<div class="trow"><span class="tn"><i class="dot" style="background:var(--c${t.c})"></i>${nm}</span>${ctl}</div>`}
 function todoLi(it,kind,k){const dk=k?` data-k="${k}"`:'',tk=ticking.get(it.id);return `<li class="${it.d||tk?'done':''}${it.m?' moved':''}${tk?' ticking settled':''}" data-id="${esc(it.id)}"><button class="chk" data-a="${kind}-tog" data-id="${esc(it.id)}"${dk} aria-pressed="${!!it.d}" aria-label="${it.d?'Mark not done':'Mark done'}"${it.m?' disabled':''}>${ICON.tick}</button><span class="tx"><span class="stk">${esc(it.x)}</span>${it.m?` <em>moved to ${/^\d/.test(it.m)?fmtShort(it.m):it.m==='work'?'Work':'General'}</em>`:''}</span><button class="del" data-a="${kind}-del" data-id="${esc(it.id)}"${dk} aria-label="Delete">${ICON.x}</button></li>`}
 function setScore(tid,v){const d=dayEnsure(ui.sel);if(v==null)delete d.s[tid];else d.s[tid]=v;dayDone(ui.sel)}
@@ -1052,6 +1070,16 @@ try{el.requestFullscreen&&!APP&&el.requestFullscreen().catch(()=>{})}catch(e){}}
 function bedOff(){if(!bed.on)return;bed.on=false;clearInterval(bed.clockT);const el=$('#bed');el.hidden=true;el.innerHTML='';D.documentElement.classList.remove('bedside');
 try{if(APP&&typeof APP.setBedside==='function')APP.setBedside(-1)}catch(e){}bedWake(false);try{if(D.fullscreenElement)D.exitFullscreen()}catch(e){}lookKey='';applyLook();render()}
 D.addEventListener('visibilitychange',()=>{if(bed.on&&D.visibilityState==='visible'){bedWake(true);bedRender()}});
+/* ---------- list order: most used, with the latest few near the top ---------- */
+const USE_K='lp.use';let useLog=(()=>{try{return JSON.parse(localStorage.getItem(USE_K))||{}}catch(e){return {}}})();
+function noteUse(id){if(!id)return;const a=useLog[id]||(useLog[id]=[]),now=Date.now();if(a.length&&now-a[a.length-1]<10*60e3)return;a.push(now);if(a.length>80)a.splice(0,a.length-80);try{localStorage.setItem(USE_K,JSON.stringify(useLog))}catch(e){}}
+/* each use counts for less as it gets older: half as much after two weeks */
+const useScore=id=>{const now=Date.now();return (useLog[id]||[]).reduce((s,t)=>s+Math.pow(.5,(now-t)/(14*864e5)),0)};
+const lastUse=id=>{const a=useLog[id];return a&&a.length?a[a.length-1]:0};
+function smartOrder(){const ord=listOrder();if(S.config.listSort==='manual')return ord;
+const byUse=[...ord].sort((a,b)=>useScore(b)-useScore(a)),top=byUse.slice(0,2).filter(id=>useScore(id)>0);
+const recent=[...ord].filter(id=>lastUse(id)&&!top.includes(id)).sort((a,b)=>lastUse(b)-lastUse(a)).slice(0,3);
+return [...top,...recent,...byUse.filter(id=>!top.includes(id)&&!recent.includes(id))]}
 /* ---------- tick animation ---------- */
 const RMO=matchMedia('(prefers-reduced-motion: reduce)'),ticking=new Map();
 function haptic(){try{if(APP&&typeof APP.haptic==='function')APP.haptic();else if(navigator.vibrate)navigator.vibrate(8)}catch(e){}}
@@ -1247,9 +1275,9 @@ return t==='all'||t==='done'?it:it.filter(i=>(i.tab||'')===t)}
 function rateHTML(l,r){r=+r||0;if(!l.rate||!r)return '';if(l.rate===10)return `<span class="score" aria-label="${r} out of 10">${r}<small>/10</small></span>`;return `<span class="stars" aria-label="${r} out of 5">${'★'.repeat(r)}<span class="off">${'★'.repeat(5-r)}</span></span>`}
 function itemTint(l,it){if(l.cby==='rating'&&l.rate){const r=+it.r||0;return r?`background:color-mix(in srgb,var(--c${l.c||1}) ${Math.round(6+34*r/l.rate)}%,var(--panel))`:''}const tb=tabOf(l,it.tab);return `background:color-mix(in srgb,var(--c${tb?tb.c:(l.c||1)}) 13%,var(--panel))`}
 function tabTag(l,it,t){if(!l.tabs.length||(t!=='all'&&t!=='done'))return '';const tb=tabOf(l,it.tab);return tb?`<span class="tabtag"><i class="dot" style="background:var(--c${tb.c})"></i>${esc(tb.name)}</span>`:''}
-function viewLists(v){const ord=listOrder();if(!S.lists[ui.list])ui.list=ord[0]||null;
+function viewLists(v){const full=listOrder();if(!ui.navOrd||ui.navOrd.length!==full.length||!ui.navOrd.every(id=>S.lists[id]))ui.navOrd=smartOrder();const ord=ui.navOrd;if(!S.lists[ui.list])ui.list=ord[0]||null;
 const cnt=l=>doneTab(l)||lType(l)==='archive'?l.items.filter(i=>!i.done).length:l.items.length;
-const nav=`<nav class="lnav" aria-label="Lists">${ord.map(id=>{const l=S.lists[id];return `<button class="${ui.list===id?'on':''}" data-a="lsel" data-id="${esc(id)}"><i class="dot" style="background:var(--c${l.c||1})"></i><span class="ln">${esc(l.name)}</span><span class="n">${cnt(l)}</span></button>`}).join('')}<button class="newl" data-a="list-new">${ICON.plus} New list</button></nav>`;
+const nav=`<nav class="lnav" aria-label="Lists">${ord.map(id=>{const l=S.lists[id];return `<button class="${ui.list===id?'on':''}" data-a="lsel" data-id="${esc(id)}"><i class="dot" style="background:var(--c${l.c||1})"></i><span class="ln">${esc(l.name)}</span><span class="n">${cnt(l)}</span></button>`}).join('')}<button class="newl" data-a="list-new">${ICON.plus} New list</button><button class="lsort" data-a="lsort">${S.config.listSort==='manual'?'Your own order':'Most used first'} · change</button></nav>`;
 let body='';
 if(ui.list){const l=S.lists[ui.list],ty=lType(l),t=curTab(l),st=ty==='archive'?arState(l):'';
 if(ty==='count'){const md=ui.lstate[l.id]==='stats'?'stats':'count';
@@ -1269,7 +1297,7 @@ if(ty==='archive'&&st==='done'){const sorts=[['recent','Newest'],['old','Oldest'
 body=head+states+tabs+`<div class="lctl"><input id="lq" data-in="lq" type="search" placeholder="Search" value="${esc(ui.lq)}" aria-label="Search"><select id="lsort" data-ch="lsort" aria-label="Sort">${sorts.map(([k,lb])=>`<option value="${k}"${ui.lsort===k?' selected':''}>${lb}</option>`).join('')}</select></div><div class="items" id="litems"></div>`}
 else body=head+states+tabs+'<div id="litems"></div>'+(t==='done'?'':quick)}}
 v.innerHTML=`<div class="pg"><div class="lview">${nav}<div class="lbody">${body}</div></div></div>`;
-sortable($('.lnav',v),ids=>{S.config.listOrder=reorderIds(S.config.listOrder,ids);save('meta/config');render()});
+sortable($('.lnav',v),ids=>{if(S.config.listSort!=='manual'){S.config.listOrder=[...ids,...S.config.listOrder.filter(id=>!ids.includes(id))];S.config.listSort='manual';toast('Now using your own order')}else S.config.listOrder=reorderIds(S.config.listOrder,ids);ui.navOrd=null;save('meta/config');render()});
 if(ui.list){const l=S.lists[ui.list];sortable($('#ltabs',v),ids=>{const next=reorderSubset(l.tabs,ids);if(next){l.tabs=next;save('lists/'+l.id)}render()});renderItems()}}
 function renderItems(){const el=$('#litems');if(!el)return;const l=S.lists[ui.list];if(!l)return;const ty=lType(l),t=curTab(l);let it=visibleIn(l,t);
 if(ty==='archive'&&arState(l)==='done'){const q=ui.lq.trim().toLowerCase();if(q)it=it.filter(i=>`${i.t} ${i.s||''} ${i.n||''}`.toLowerCase().includes(q));
@@ -1293,22 +1321,45 @@ function renumber(list){[...list.children].forEach((li,i)=>{const rk=$('.rk',li)
 function liAdd(f){const l=S.lists[ui.list],inp=$('#li-new',f),x=inp.value.trim();if(!l||!x)return;const t=curTab(l);
 l.items.push({id:uid(),t:x,s:'',n:'',r:0,d:'',done:false,tab:t==='all'||t==='done'?'':t,u:Date.now(),a:TODAY()});save('lists/'+l.id);render();$('#li-new')?.focus()}
 /* ---------- counter lists ---------- */
-const cntOf=(i,k)=>{const v=i.c&&i.c[k];return v?[+v[0]||0,+v[1]||0]:[0,0]};
-function cSum(i,from,to){let a=0,b=0,days=0;for(const [k,v] of Object.entries(i.c||{})){if(k<from||k>to)continue;const x=+v[0]||0,y=+v[1]||0;a+=x;b+=y;if(x+y)days++}return {a,b,t:a+b,days}}
+const cntOf=(i,k)=>{const v=i.c&&i.c[k];return v?[+v[0]>0?1:0,+v[1]>0?1:0]:[0,0]};
+function cSum(i,from,to){let a=0,b=0,days=0;for(const [k,v] of Object.entries(i.c||{})){if(k<from||k>to)continue;const x=+v[0]>0?1:0,y=+v[1]>0?1:0;a+=x;b+=y;if(x+y)days++}return {a,b,t:a+b,days}}
 const cDay=()=>ui.cday&&ui.cday<=TODAY()?ui.cday:TODAY();
 const cSess=()=>ui.csess!=null?ui.csess:(new Date().getHours()<13?0:1);
-const SCOL=['var(--c4)','var(--c7)'];
+const SCOL=['var(--sunrise)','var(--sunset)'];
 const wdDay=k=>`${WD3[wdMon(k)]} ${fmtShort(k)}`;
 function cBump(l,id,delta){const k=cDay(),s=cSess(),it=l.items.find(x=>x.id===id);if(!it)return;it.c=it.c&&typeof it.c==='object'?it.c:{};
 const v=cntOf(it,k);if(delta<0&&!v[s])return;v[s]=Math.max(0,v[s]+delta);if(v[0]||v[1])it.c[k]=v;else delete it.c[k];it.u=Date.now();save('lists/'+l.id);
 if(delta>0)haptic();render();const n=$(`#lrows li[data-id="${CSS.escape(id)}"] .cn`);if(n){n.classList.remove('bump');void n.offsetWidth;n.classList.add('bump')}}
-function cBar(l){const k=cDay(),s=cSess(),today=TODAY();const tot=[0,0];l.items.forEach(i=>{const v=cntOf(i,k);tot[0]+=v[0];tot[1]+=v[1]});
+function cBar(l){const k=cDay(),today=TODAY();const tot=[0,0];l.items.forEach(i=>{const v=cntOf(i,k);tot[0]+=v[0]?1:0;tot[1]+=v[1]?1:0});
 return `<div class="cbar"><div class="cday"><button class="ibtn" data-a="cprev" aria-label="Previous day">${ICON.l}</button><button class="cdl" data-a="ctoday">${k===today?'Today':esc(wdDay(k))}</button><button class="ibtn" data-a="cnext" aria-label="Next day"${k>=today?' disabled':''}>${ICON.r}</button></div>
-<div class="segbar csess" role="group" aria-label="Time of day">${l.sess.map((n,i)=>`<button class="${s===i?'on':''}" data-a="csess" data-s="${i}" aria-pressed="${s===i}"><i class="dot" style="background:${SCOL[i]}"></i>${esc(n)} <span class="muted">${tot[i]}</span></button>`).join('')}</div></div>`}
-function cRow(l,i,t){const k=cDay(),s=cSess(),v=cntOf(i,k)[s],all=cSum(i,'0000','9999');
+<p class="ctot">${l.sess.map((n,i)=>`<span><i class="dot" style="background:${SCOL[i]}"></i>${esc(n)} ${tot[i]}</span>`).join('')}</p></div>`}
+const cDet=(i,k,s)=>{const w=i.w&&i.w[k];return w&&w[s]&&(w[s].on||w[s].off)?w[s]:null};
+const routeTxt=d=>d?[d.on&&`on at ${d.on}`,d.off&&`off at ${d.off}`].filter(Boolean).join(', '):'';
+function cRow(l,i,t){const k=cDay(),v=cntOf(i,k),all=cSum(i,'0000','9999');
+const det=[0,1].map(s=>v[s]&&cDet(i,k,s)?`${esc(l.sess[s])}: ${esc(routeTxt(cDet(i,k,s)))}`:'').filter(Boolean);
 const sub=[tabTag(l,i,t),esc(i.s||''),all.t?`${fmtNum(all.t)} in all`:''].filter(Boolean).join(' · ');
-return `<li class="lrow crow" data-id="${esc(i.id)}" style="${itemTint(l,i)}"><button class="lmain" data-a="c-item" data-id="${esc(i.id)}"><span class="lt">${esc(i.t)}</span>${sub?`<span class="ls">${sub}</span>`:''}</button>
-<div class="cctl"><button class="ibtn cdec" data-a="c-dec" data-id="${esc(i.id)}" aria-label="One fewer ${esc(i.t)}"${v?'':' disabled'}>${ICON.minus}</button><span class="cn${v?' on':''}">${v}</span><button class="ibtn addb cinc" data-a="c-inc" data-id="${esc(i.id)}" aria-label="One more ${esc(i.t)}">${ICON.plus}</button></div></li>`}
+return `<li class="lrow crow" data-id="${esc(i.id)}" style="${itemTint(l,i)}"><button class="lmain" data-a="c-item" data-id="${esc(i.id)}"><span class="lt">${esc(i.t)}</span>${sub?`<span class="ls">${sub}</span>`:''}${det.length?`<span class="ls cdet">${det.join(' · ')}</span>`:''}</button>
+<div class="cctl">${[0,1].map(s=>`<button class="sbtn s${s}${v[s]?' on':''}" data-a="c-tog" data-s="${s}" data-id="${esc(i.id)}" aria-pressed="${!!v[s]}" aria-label="${esc(l.sess[s])}: ${esc(i.t)}">${s?ICON.sunset:ICON.sunrise}</button>`).join('')}</div></li>`}
+/* tap: on/off for that time of day; press and hold: where it was seen */
+function cSet(l,id,s,on,det){const k=cDay(),it=l.items.find(x=>x.id===id);if(!it)return;it.c=it.c&&typeof it.c==='object'?it.c:{};it.w=it.w&&typeof it.w==='object'?it.w:{};
+const v=cntOf(it,k);v[s]=on?1:0;if(v[0]||v[1])it.c[k]=v;else delete it.c[k];
+const w=it.w[k]||[null,null];w[s]=on&&det&&(det.on||det.off)?det:null;if(w[0]||w[1])it.w[k]=w;else delete it.w[k];
+it.u=Date.now();save('lists/'+l.id);if(on)haptic();render();const b=$(`#lrows li[data-id="${CSS.escape(id)}"] .sbtn.s${s}`);if(b&&on){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}}
+function cPlaces(l){const n={};l.items.forEach(i=>Object.values(i.w||{}).forEach(w=>(w||[]).forEach(d=>{if(d){if(d.on)n[d.on]=(n[d.on]||0)+1;if(d.off)n[d.off]=(n[d.off]||0)+1}})));return Object.keys(n).sort((a,b)=>n[b]-n[a]||a.localeCompare(b))}
+function cDetailSheet(l,id,s){const it=l.items.find(x=>x.id===id);if(!it)return;const k=cDay(),cur=cDet(it,k,s)||{},places=cPlaces(l);
+const pick=(fid,label,val)=>`<div class="f"><label for="${fid}">${label}</label><select id="${fid}"><option value="">–</option>${places.map(p=>`<option${p===val?' selected':''}>${esc(p)}</option>`).join('')}${val&&!places.includes(val)?`<option selected>${esc(val)}</option>`:''}<option value="__new">New…</option></select><input id="${fid}-new" hidden autocomplete="off" aria-label="${label}, new place"></div>`;
+openSheet(`${it.t} · ${l.sess[s]}`,`<form id="cdf" class="frm"><p class="muted">${esc(k===TODAY()?'Today':wdDay(k))}</p><div class="frow">${pick('cd-on','On at',cur.on)}${pick('cd-off','Off at',cur.off)}</div>
+<div class="acts">${cntOf(it,k)[s]?'<button type="button" class="btn danger" id="cd-clear">Not seen</button>':''}<span class="sp"></span><button type="button" class="btn" data-a="close">Cancel</button><button class="btn pri">Save</button></div></form>`,sh=>{
+['cd-on','cd-off'].forEach(f=>{const sel=$('#'+f,sh),inp=$('#'+f+'-new',sh);sel.addEventListener('change',()=>{inp.hidden=sel.value!=='__new';if(!inp.hidden)inp.focus()})});
+const get=f=>{const sel=$('#'+f,sh);return sel.value==='__new'?$('#'+f+'-new',sh).value.trim():sel.value};
+$('#cd-clear',sh)?.addEventListener('click',()=>{closeSheet();cSet(l,id,s,false)});
+$('#cdf',sh).addEventListener('submit',e=>{e.preventDefault();const d={on:get('cd-on'),off:get('cd-off')};closeSheet();cSet(l,id,s,true,d)})})}
+let lpT=0,lpUp=0,lpFired=false,lpXY=null;
+D.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('.sbtn');if(!b)return;lpFired=false;lpXY=[e.clientX,e.clientY];clearTimeout(lpT);
+lpT=setTimeout(()=>{lpFired=true;haptic();const l=S.lists[ui.list];if(l)cDetailSheet(l,b.dataset.id,+b.dataset.s)},480)});
+D.addEventListener('pointermove',e=>{if(lpXY&&Math.hypot(e.clientX-lpXY[0],e.clientY-lpXY[1])>10)clearTimeout(lpT)});
+['pointerup','pointercancel'].forEach(t=>D.addEventListener(t,()=>{clearTimeout(lpT);lpXY=null;if(lpFired)lpUp=Date.now()}));
+D.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.sbtn'))e.preventDefault()});
 function cRange(l){const today=TODAY(),R=ui.crange||'30';let from;
 if(R==='30')from=addDays(today,-29);else if(R==='year')from=`${today.slice(0,4)}-01-01`;
 else{from=today;l.items.forEach(i=>Object.keys(i.c||{}).forEach(k=>{if(k<from)from=k}))}
@@ -1318,7 +1369,7 @@ function stackCols(pts,xl){const max=Math.max(1,...pts.map(p=>p.a+p.b));const h=
 return `<div class="cols scols"><span class="ymax">${fmtNum(max)}</span>${pts.map(p=>`<span class="col" data-tip="${esc(p.tip)}"><span class="sk">${p.b?`<i style="height:${h(p.b)}%;background:${SCOL[1]}"></i>`:''}${p.a?`<i style="height:${h(p.a)}%;background:${SCOL[0]}"></i>`:''}</span></span>`).join('')}</div><div class="xl">${xl.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`}
 function legend2(l,a,b){const t=a+b;return `<div class="clegend">${[a,b].map((x,i)=>`<span><i style="background:${SCOL[i]}"></i>${esc(l.sess[i])} <b>${fmtNum(x)}</b>${t?` <span class="muted">${Math.round(x/t*100)}%</span>`:''}</span>`).join('')}</div>`}
 /* totals per day, or per month for longer ranges */
-function cSeries(items,from,to,l){const per={};items.forEach(i=>{for(const [k,v] of Object.entries(i.c||{})){if(k<from||k>to)continue;const p=per[k]||(per[k]=[0,0]);p[0]+=+v[0]||0;p[1]+=+v[1]||0}});
+function cSeries(items,from,to,l){const per={};items.forEach(i=>{for(const [k,v] of Object.entries(i.c||{})){if(k<from||k>to)continue;const p=per[k]||(per[k]=[0,0]);p[0]+=+v[0]>0?1:0;p[1]+=+v[1]>0?1:0}});
 const days=Math.round((parseK(to)-parseK(from))/864e5)+1,pts=[],xl=[];
 if(days<=45){for(let i=0;i<days;i++){const k=addDays(from,i),p=per[k]||[0,0];pts.push({a:p[0],b:p[1],tip:`${wdDay(k)}: ${l.sess[0]} ${p[0]} · ${l.sess[1]} ${p[1]}`});xl.push(i%7===0?fmtShort(k):'')}}
 else{const months=[];for(let mk=from.slice(0,7);mk<=to.slice(0,7);mk=addMonths(mk,1))months.push(mk);
@@ -1331,11 +1382,26 @@ let A=0,B=0,days=0,best=null;for(const [k,p] of Object.entries(per)){A+=p[0];B+=
 const rows=l.items.map(i=>({i,s:cSum(i,from,to)})).filter(x=>x.s.t).sort((x,y)=>y.s.t-x.s.t);
 const tiles=`<div class="tiles"><div class="tile"><div class="l">Total</div><div class="v">${fmtNum(A+B)}</div><div class="s">${days?`${fmtNum(Math.round((A+B)/days*10)/10)} per day counted`:'none yet'}</div></div>
 <div class="tile"><div class="l">Days counted</div><div class="v">${days}</div><div class="s">${R==='30'?'of the last 30':R==='year'?'this year':'so far'}</div></div>
-<div class="tile"><div class="l">Different things</div><div class="v">${rows.length}</div><div class="s">of ${l.items.length}</div></div>
-<div class="tile"><div class="l">Best day</div><div class="v">${best?best.v:'–'}</div><div class="s">${best?esc(wdDay(best.k))+(R!=='30'?' '+best.k.slice(0,4):''):'none yet'}</div></div></div>`;
+<div class="tile"><div class="l">Most common</div><div class="v sm">${rows[0]?esc(rows[0].i.t):'–'}</div><div class="s">${rows[0]?plural(rows[0].s.t,'time'):'none yet'}</div></div>
+<div class="tile"><div class="l">Best day</div><div class="v">${best?best.v:'–'}</div><div class="s">${best?esc(wdDay(best.k))+(R!=='30'?' '+best.k.slice(0,4):''):'none yet'}</div></div>
+${cFun(l,from,to,per)}</div>`;
 const top=rows[0]?rows[0].s.t:1;
 const rank=rows.length?`<div class="crank">${rows.map(({i,s})=>`<button class="crk" data-a="c-item" data-id="${esc(i.id)}"><span class="nm">${esc(i.t)}</span><span class="cbar2">${s.a?`<i style="width:${s.a/top*100}%;background:${SCOL[0]}"></i>`:''}${s.b?`<i style="width:${s.b/top*100}%;background:${SCOL[1]}"></i>`:''}</span><span class="v">${fmtNum(s.t)}</span></button>`).join('')}</div>`:'';
 return `${seg}${tiles}<div class="card"><div class="ch"><h3>Over time</h3></div>${legend2(l,A,B)}${stackCols(pts,xl)}</div>${rank?`<div class="card"><div class="ch"><h3>Most counted</h3><span class="cnt">${R==='30'?'last 30 days':R==='year'?'this year':'all time'}</span></div>${rank}</div>`:''}`}
+/* extra stats: steadiest week to week, longest run, busiest weekday, usual route */
+function cFun(l,from,to,per){const WDF=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const tile=(lb,v,sub)=>`<div class="tile"><div class="l">${lb}</div><div class="v sm">${v}</div><div class="s">${sub}</div></div>`;
+const nW=Math.floor((Math.round((parseK(to)-parseK(from))/864e5)+1)/7);
+let steady=null;if(nW>=3)for(const i of l.items){const w=[];for(let n=0;n<nW;n++){let c=0;for(let d=0;d<7;d++){const v=cntOf(i,addDays(to,-(n*7+d)));c+=v[0]+v[1]}w.push(c)}
+const m=w.reduce((a,b)=>a+b,0)/nW;if(!m)continue;const sd=Math.sqrt(w.reduce((a,b)=>a+(b-m)**2,0)/nW),cv=sd/m;if(!steady||cv<steady.cv-1e-9||(Math.abs(cv-steady.cv)<1e-9&&m>steady.m))steady={i,cv,m}}
+let run=null;for(const i of l.items){let cur=0,best=0,end='';for(let k=from;k<=to;k=addDays(k,1)){const v=cntOf(i,k);if(v[0]+v[1]){cur++;if(cur>best){best=cur;end=k}}else cur=0}if(best&&(!run||best>run.n))run={i,n:best,end}}
+const wd=[0,0,0,0,0,0,0];for(const [k,p] of Object.entries(per))wd[wdMon(k)]+=p[0]+p[1];const wmax=Math.max(...wd);
+const routes={};l.items.forEach(i=>Object.entries(i.w||{}).forEach(([k,w])=>{if(k<from||k>to)return;(w||[]).forEach(d=>{if(d&&d.on&&d.off){const r=d.on+' → '+d.off;routes[r]=(routes[r]||0)+1}})}));
+const rt=Object.entries(routes).sort((a,b)=>b[1]-a[1])[0];
+return tile('Most consistent',steady?esc(steady.i.t):'–',steady?`about ${fmtNum(Math.round(steady.m*10)/10)} a week, every week`:nW<3?'needs 3 weeks':'none yet')
++tile('Longest run',run?plural(run.n,'day'):'–',run?`${esc(run.i.t)}${run.end===to?', still going':`, to ${esc(fmtShort(run.end))}`}`:'none yet')
++tile('Busiest day',wmax?WDF[wd.indexOf(wmax)]:'–',wmax?`${plural(wmax,'sighting')} on ${WDF[wd.indexOf(wmax)]}s`:'none yet')
++(rt?tile('Usual route',esc(rt[0]),plural(rt[1],'time')):'')}
 /* one thing's own stats */
 function countItemSheet(l,id){const it=l.items.find(x=>x.id===id);if(!it)return;const today=TODAY();
 const ks=Object.keys(it.c||{}).filter(k=>{const v=cntOf(it,k);return v[0]+v[1]>0}).sort();
@@ -1347,7 +1413,7 @@ const tiles=`<div class="tiles"><div class="tile"><div class="l">Total</div><div
 <div class="tile"><div class="l">Last seen</div><div class="v sm">${ks.length?esc(fmtShort(ks.at(-1))):'–'}</div><div class="s">${ks.length?ago(ks.at(-1)):'not yet'}</div></div>
 <div class="tile"><div class="l">First seen</div><div class="v sm">${ks.length?esc(fmtShort(ks[0])):'–'}</div><div class="s">${ks.length?ks[0].slice(0,4):''}</div></div>
 <div class="tile"><div class="l">Most common day</div><div class="v sm">${wi>=0?WDF[wi]:'–'}</div><div class="s">${wi>=0?`${fmtNum(wbest)} seen on ${WDF[wi]}s`:''}</div></div></div>`;
-const recent=ks.slice(-8).reverse().map(k=>{const v=cntOf(it,k);return `<li><span>${esc(wdDay(k))}${k.slice(0,4)!==today.slice(0,4)?' '+k.slice(0,4):''}</span><span class="muted">${l.sess.map((n,i)=>v[i]?`${esc(n)} ${v[i]}`:'').filter(Boolean).join(' · ')}</span></li>`}).join('');
+const recent=ks.slice(-8).reverse().map(k=>{const v=cntOf(it,k);return `<li><span>${esc(wdDay(k))}${k.slice(0,4)!==today.slice(0,4)?' '+k.slice(0,4):''}</span><span class="muted">${l.sess.map((n,i)=>v[i]?esc(n)+(cDet(it,k,i)?` (${esc(routeTxt(cDet(it,k,i)))})`:''):'').filter(Boolean).join(' · ')}</span></li>`}).join('');
 const body=`<div class="cis">${it.s?`<p class="muted">${esc(it.s)}</p>`:''}${tiles}${all.t?legend2(l,all.a,all.b):''}
 <h4>Last 12 months</h4>${stackCols(pts,xl)}${recent?`<h4>Recent days</h4><ul class="crec">${recent}</ul>`:''}
 <div class="acts"><button type="button" class="btn" id="ci-edit">Edit details</button><span class="sp"></span><button type="button" class="btn pri" data-a="close">Done</button></div></div>`;
@@ -1653,7 +1719,7 @@ closeSheet();render();toast('Backup restored')}
 
 /* ---------- actions ---------- */
 const A={
-tab:b=>{location.hash=b.dataset.t;if(ui.tab!==b.dataset.t){ui.tab=b.dataset.t;render()}$('#view').scrollTop=0},
+tab:b=>{location.hash=b.dataset.t;if(ui.tab!==b.dataset.t){ui.tab=b.dataset.t;ui.navOrd=null;render()}$('#view').scrollTop=0},
 close:()=>closeSheet(),
 settings:()=>settingsSheet(),
 'start-fresh':()=>setupSheet(mode==='example'),
@@ -1673,7 +1739,7 @@ pick:b=>pickDay(b.dataset.k),
 dprev:()=>pickDay(addDays(ui.sel,-1)),
 dnext:()=>pickDay(addDays(ui.sel,1)),
 colorby:b=>{ui.colorBy=b.dataset.id;renderCal()},
-score:b=>{const t=trk(b.dataset.t);if(!t)return;const cur=val(dayGet(ui.sel),t);let v=b.dataset.v==='y'?true:b.dataset.v==='n'?false:+b.dataset.v;if(cur===v)v=null;setScore(t.id,v);renderCal();renderDay()},
+score:b=>{const t=trk(b.dataset.t);if(!t)return;const cur=dayGet(ui.sel)?.s?.[t.id]??null;let v=b.dataset.v==='y'?true:b.dataset.v==='n'?false:b.dataset.v==='na'?'na':+b.dataset.v;if(cur===v)v=null;setScore(t.id,v);renderCal();renderDay()},
 'score-clear':b=>{setScore(b.dataset.t,null);renderCal();renderDay()},
 numstep:b=>{const t=trk(b.dataset.t);if(!t)return;const cur=val(dayGet(ui.sel),t);const st=t.step||0.5;let v=cur==null?(t.target||st):Math.max(0,Math.round((cur+st*+b.dataset.d)*1000)/1000);setScore(t.id,v);renderCal();renderDay()},
 'td-tog':b=>{const k=b.dataset.k||ui.sel,id=b.dataset.id,it=dayEnsure(k).t.find(x=>x.id===id);if(!it)return;const on=!it.d;
@@ -1690,6 +1756,7 @@ hday:b=>{const h=hab(b.dataset.id);if(!h)return;const multi=h.per==='day'&&(h.n|
 hplus:b=>{const h=hab(b.dataset.id);if(!h)return;const multi=h.per==='day'&&(h.n||1)>1;setHabit(TODAY(),h.id,n=>multi?n+1:(n?0:1));render()},
 hminus:b=>{const h=hab(b.dataset.id);if(!h)return;setHabit(TODAY(),h.id,n=>n-1);render()},
 'add-open':b=>{const key=b.dataset.key;if(lastAddClose.key===key&&Date.now()-lastAddClose.t<600)return;ui.adding=key;if(ui.tab==='calendar')renderDay();else render();focusAdd(key)},
+'c-tog':b=>{if(Date.now()-lpUp<500)return;const l=S.lists[ui.list],it=l&&l.items.find(x=>x.id===b.dataset.id);if(!it)return;const s=+b.dataset.s;cSet(l,it.id,s,!cntOf(it,cDay())[s],cDet(it,cDay(),s))},
 'c-inc':b=>{const l=S.lists[ui.list];if(l)cBump(l,b.dataset.id,1)},'c-dec':b=>{const l=S.lists[ui.list];if(l)cBump(l,b.dataset.id,-1)},
 'c-item':b=>{const l=S.lists[ui.list];if(l)countItemSheet(l,b.dataset.id)},
 cprev:()=>{ui.cday=addDays(cDay(),-1);render()},cnext:()=>{const n=addDays(cDay(),1);ui.cday=n>TODAY()?'':n;render()},ctoday:()=>{ui.cday='';render()},
@@ -1713,7 +1780,8 @@ wopen:b=>openWrapped(b.dataset.k,b.dataset.v),
 'look-pal':b=>{setLook({palette:b.dataset.v});$$('[data-a=look-pal]').forEach(x=>{const on=x.dataset.v===b.dataset.v;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)})},
 'look-ap':b=>{setLook({appearance:b.dataset.v});$$('[data-a=look-ap]').forEach(x=>x.classList.toggle('on',x.dataset.v===b.dataset.v))},
 wclose:()=>closeWrapped(),
-lsel:b=>{ui.list=b.dataset.id;ui.lq='';render()},
+lsel:b=>{ui.list=b.dataset.id;ui.lq='';noteUse(ui.list);render()},
+lsort:()=>{S.config.listSort=S.config.listSort==='manual'?'smart':'manual';ui.navOrd=null;save('meta/config');render()},
 ltab:b=>{ui.ltab[ui.list]=b.dataset.t;render()},
 'tab-new':()=>{const l=S.lists[ui.list];if(l)tabSheet(l,null)},
 'tab-edit':()=>{const l=S.lists[ui.list];if(!l)return;const t=curTab(l);if(t!=='all')tabSheet(l,t)},
