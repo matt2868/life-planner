@@ -1,0 +1,25 @@
+{
+  "total_count": 1,
+  "artifacts": [
+    {
+      "id": 15392697956,
+      "node_id": "MDg6QXJ0aWZhY3QxNTM5MjY5Nzk1Ng==",
+      "name": "github-pages",
+      "size_in_bytes": 80150,
+      "url": "https://api.github.com/repos/matt2868/life-planner/actions/artifacts/15392697956",
+      "archive_download_url": "https://api.github.com/repos/matt2868/life-planner/actions/artifacts/15392697956/zip",
+      "expired": false,
+      "digest": "sha256:143a3a97d5733b44776244c72a1becd9c6bb954ebdf7b5eb40cc579bc1800e72",
+      "created_at": "2026-11-30T15:19:43Z",
+      "updated_at": "2026-11-30T15:19:43Z",
+      "expires_at": "2026-12-01T15:19:42Z",
+      "workflow_run": {
+        "id": 46449006935,
+        "repository_id": 1471577323,
+        "head_repository_id": 1471577323,
+        "head_branch": "main",
+        "head_sha": "b5c13f488f6c3b737eb45bec6f6c07308c4d97bc"
+      }
+    }
+  ]
+}
