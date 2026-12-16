@@ -218,6 +218,11 @@ a.btn.pri{color:var(--acc-ink)}
 .wtc .wd{fill:color-mix(in srgb,var(--acc) 35%,var(--bg));stroke:var(--card,var(--panel));stroke-width:1.5}
 .wtc .wtr{fill:none;stroke:var(--acc);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
 .clegend .wdk{display:inline-block;width:9px;height:9px;border-radius:50%;background:color-mix(in srgb,var(--acc) 35%,var(--bg))}.clegend .wtk{display:inline-block;width:16px;height:3px;border-radius:2px;background:var(--acc)}
+.wkc{display:grid;gap:2px}.wkr{display:grid;grid-template-columns:minmax(0,1fr) auto 7.5em;gap:10px;align-items:baseline;padding:7px 0;border-top:1px solid var(--line)}.wkr:first-child{border-top:0}
+.wkr b{font-variant-numeric:tabular-nums}.wka{font-size:13px;text-align:right;white-space:nowrap}.wka.up{color:var(--c6)}.wka.dn{color:var(--bad)}
+.gwl{list-style:none;margin:0;padding:0;display:grid;gap:10px}.gwl li{display:flex;gap:10px;align-items:baseline;line-height:1.4}
+.trl{display:grid;gap:2px}.trw{display:grid;grid-template-columns:minmax(0,1fr) 120px;grid-template-areas:"n s" "t s";gap:0 12px;align-items:center;border:0;background:none;padding:8px 0;border-top:1px solid var(--line);text-align:left;font:inherit}.trw:first-child{border-top:0}
+.trw .nm{grid-area:n;font-weight:700;display:flex;align-items:center;gap:8px}.trw .trs{grid-area:t;font-size:13px;color:var(--ink2)}.spk{grid-area:s;width:120px;height:32px}
 .mvopts{display:grid;grid-template-columns:repeat(auto-fill,minmax(9em,1fr));gap:8px}
 .mvopts .btn{justify-content:flex-start}
 .mvh{margin:14px 0 8px;font-size:14px;color:var(--ink2)}
@@ -654,7 +659,7 @@ details.done summary{cursor:pointer;color:var(--ink2);font-weight:600;font-size:
     <button data-a="tab" data-t="lists"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 6.5h10M9.5 12h10M9.5 17.5h10"/><circle cx="5" cy="6.5" r="1.1"/><circle cx="5" cy="12" r="1.1"/><circle cx="5" cy="17.5" r="1.1"/></svg><span>Lists</span></button>
     <button data-a="tab" data-t="food"><svg class="ic" viewBox="0 0 24 24"><path d="M7 3v7.5M4.5 3v5a2.5 2.5 0 0 0 5 0V3M7 10.5V21M17 21V3c-2.2 1.2-3.5 3.6-3.5 7v3.5H17"/></svg><span>Food</span></button>
     <button data-a="tab" data-t="fitness"><svg class="ic" viewBox="0 0 24 24"><path d="M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11"/></svg><span>Fitness</span></button>
-    <button data-a="tab" data-t="stats"><svg class="ic" viewBox="0 0 24 24"><path d="M3.5 20.5h17M6.5 20.5v-6M11 20.5V8M15.5 20.5v-9M20 20.5V4.5"/></svg><span>Stats</span></button>
+    <button data-a="tab" data-t="stats"><svg class="ic" viewBox="0 0 24 24"><path d="M3.5 20.5h17M6.5 20.5v-6M11 20.5V8M15.5 20.5v-9M20 20.5V4.5"/></svg><span>Insights</span></button>
     <button data-a="tab" data-t="goals"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.8"/><circle cx="12" cy="12" r="1.2"/></svg><span>Goals</span></button>
   </nav>
   <div class="tools"><button class="ibtn" data-a="bed-on" aria-label="Bedside mode"><svg class="ic" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button><button class="ibtn" data-a="settings" aria-label="Settings"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></button></div>
@@ -1078,7 +1083,7 @@ if(!cfg.mode)setTimeout(()=>{if(mode==='example'&&!$('#ov').classList.contains('
 checkUpdate()}
 
 /* ---------- render ---------- */
-const TABN={calendar:'Calendar',todo:'To-do',habits:'Habits',lists:'Lists',food:'Food',fitness:'Fitness',stats:'Stats',goals:'Goals'};
+const TABN={calendar:'Calendar',todo:'To-do',habits:'Habits',lists:'Lists',food:'Food',fitness:'Fitness',stats:'Insights',goals:'Goals'};
 /* the main tabs left switched on in settings (always at least one) */
 function tabsOn(){const off=new Set((S&&S.config.tabsOff)||[]),on=TABS.filter(t=>!off.has(t));return on.length?on:TABS}
 function render(){applyLook();
@@ -1857,44 +1862,61 @@ else{from=earliest()||t;to=t;label='All time'}
 if(to>t)to=t;return {from,to,label}}
 function colsChart(pts,color,ymax,ylab,xl,grid){
 return `<div class="cols"><span class="ymax">${esc(ylab)}</span>${grid!=null?`<span class="grd" style="bottom:${grid*100}%"></span>`:''}${pts.map(p=>`<span class="col" data-tip="${esc(p.tip)}"><i style="height:${p.v==null?0:Math.max(p.v>0?3:1.5,p.v/ymax*100)}%;background:${p.v==null?'transparent':color}"></i></span>`).join('')}</div><div class="xl">${xl.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`}
-function viewStats(v){const ts=trks();if(!ui.strk||!ts.some(t=>t.id===ui.strk))ui.strk=ts[0]?.id||null;
-const {from,to,label}=statsRange(),today=TODAY();const none=from>today;
-let logged=0,days=0,tdDone=0,tdAll=0,notes=0,words=0,scS=0,scN=0;
-if(!none)eachDay(from,to,k=>{days++;const d=dayGet(k);if(hasEntry(d))logged++;if(d){const r=d.t.filter(x=>!x.m);tdAll+=r.length;tdDone+=r.filter(x=>x.d).length;const tx=(d.n||'').trim();if(tx){notes++;words+=tx.split(/\s+/).length}}const sc=dayScore(d);if(sc!=null){scS+=sc;scN++}});
-const logRun=curRun(hasEntry);
-const cm=today.slice(0,7),pmk=addMonths(cm,-1),cy=+cm.slice(0,4);
-const wrapCard=`<div class="card"><div class="ch"><h3>Wrapped</h3></div><div class="row"><button class="btn" data-a="wopen" data-k="month" data-v="${cm}">${MON[+cm.slice(5)-1]} so far</button><button class="btn" data-a="wopen" data-k="month" data-v="${pmk}">${MON[+pmk.slice(5)-1]}</button><button class="btn" data-a="wopen" data-k="year" data-v="${cy}">${cy} so far</button><button class="btn" data-a="wopen" data-k="year" data-v="${cy-1}">${cy-1}</button></div></div>`;
-const hs=habitsActive();
-const habCard=hs.length&&!none?`<div class="card"><div class="ch"><h3>Habits</h3><span class="cnt">${esc(label)}</span></div><table class="htab"><thead><tr><th>Habit</th><th>Done</th><th>Target hit</th><th>Streak now</th></tr></thead><tbody>${hs.map(h=>{const s=hStats(h,from,to),p=perOf(h);return `<tr><td data-l=""><i class="dot" style="background:var(--c${h.c})"></i> ${esc(h.name)}</td><td data-l="Done">${plural(s.times,'time')}</td><td data-l="Target hit">${s.total?`${s.met} of ${plural(s.total,p[0])}`:'–'}</td><td data-l="Streak now">${plural(s.streak,p[0])}</td></tr>`}).join('')}</tbody></table></div>`:'';
-const head=`<div class="ph"><h2 class="serif">Stats</h2><div class="segbar" role="group" aria-label="Period">${[['month','Month'],['year','Year'],['all','All time']].map(([k,lb])=>`<button class="${ui.sp===k?'on':''}" data-a="sp" data-p="${k}">${lb}</button>`).join('')}</div>${ui.sp!=='all'?`<div class="pnav"><button class="ibtn" data-a="sprev" aria-label="Earlier">${ICON.l}</button><b>${esc(label)}</b><button class="ibtn" data-a="snext" aria-label="Later">${ICON.r}</button></div>`:''}</div>`;
-if(none){v.innerHTML=`<div class="pg">${head}<p class="empty">Nothing logged.</p>${wrapCard}</div>`;return}
-const tiles=`<div class="tiles"><div class="tile"><div class="l">Days logged</div><div class="v">${logged}</div><div class="s">of ${plural(days,'day')}${logRun>1?` · ${logRun} in a row now`:''}</div></div><div class="tile"><div class="l">Average day score</div><div class="v">${scN?Math.round(scS/scN*100)+'%':'–'}</div><div class="s">across all trackers</div></div><div class="tile"><div class="l">To-dos done</div><div class="v">${tdDone}</div><div class="s">${tdAll?`${Math.round(tdDone/tdAll*100)}% of ${tdAll} planned`:'none planned'}</div></div><div class="tile"><div class="l">Notes written</div><div class="v">${notes}</div><div class="s">${plural(words,'word')}</div></div></div>`;
-if(!ts.length){v.innerHTML=`<div class="pg">${head}${tiles}${habCard}${wrapCard}</div>`;return}
-const tlist=ts.map(t=>{const s=trackerStats(t,from,to),br=bestRun(t,from,to);return `<button class="trk${t.id===ui.strk?' on':''}" data-a="strk" data-id="${esc(t.id)}" aria-pressed="${t.id===ui.strk}"><span class="nm"><i class="dot" style="background:var(--c${t.c})"></i>${esc(t.name)}</span><span class="mv">${esc(s.main)}</span><span class="sb">${esc(s.sub)}</span><span class="sk">best run ${plural(br,'day')}</span></button>`}).join('');
-const t=trk(ui.strk),col=`var(--c${t.c})`;
-const cs=trackerStats(t,from,to);
-let pts=[],xl=[],ymax=1,ylab='',grid=null,finding='';
-const yv=v2=>t.type==='check'?(v2?1:0.06):v2;
-if(t.type==='scale'){ymax=t.max;ylab=String(t.max);grid=0.6}
-else if(t.type==='number'){let mx=t.target||0;eachDay(from,to,k=>{const x=val(dayGet(k),t);if(x!=null&&x>mx)mx=x});ymax=Math.max(1,Math.ceil(mx));ylab=`${ymax}${t.unit?' '+t.unit:''}`;if(t.target)grid=t.target/ymax}
-else{ylab='100%'}
-if(ui.sp==='month'){const n=dim(+ui.smonth.slice(0,4),+ui.smonth.slice(5));for(let i=1;i<=n;i++){const k=`${ui.smonth}-${p2(i)}`;const x=k>today?null:val(dayGet(k),t);pts.push({v:x==null?null:yv(x),tip:`${fmtShort(k)}: ${k>today?'still to come':fmtVal(t,x)}`});xl.push([1,8,15,22,29].includes(i)?String(i):'')}
-const pm=addMonths(ui.smonth,-1),ps=trackerStats(t,`${pm}-01`,`${pm}-${p2(dim(+pm.slice(0,4),+pm.slice(5)))}`);
-finding=findingText(t,cs,ps,MON[+ui.smonth.slice(5)-1],MON[+pm.slice(5)-1])}
-else{const months=[];if(ui.sp==='year')for(let i=1;i<=12;i++)months.push(`${ui.syear}-${p2(i)}`);else{for(let mk=from.slice(0,7);mk<=today.slice(0,7);mk=addMonths(mk,1))months.push(mk)}
-months.forEach((mk,i)=>{const a=`${mk}-01`,b0=`${mk}-${p2(dim(+mk.slice(0,4),+mk.slice(5)))}`,b=b0>today?today:b0;const s=a>today?{n:0}:trackerStats(t,a,b);
-pts.push({v:s.n?(t.type==='check'?s.avg:s.avg):null,tip:`${MON3[+mk.slice(5)-1]} ${mk.slice(0,4)}: ${s.n?`${s.main}${t.type==='check'?' of days':' average'} (${plural(s.n,'day')})`:'nothing logged'}`});
-xl.push(ui.sp==='year'?MON[+mk.slice(5)-1][0]:(months.length<=12||i%3===0?MON3[+mk.slice(5)-1]:''))});
-if(ui.sp==='year'){const ps=trackerStats(t,`${ui.syear-1}-01-01`,`${ui.syear-1}-12-31`);finding=findingText(t,cs,ps,String(ui.syear),String(ui.syear-1))}
-else finding=cs.n?`${t.name}: ${cs.main}${t.type==='check'?' of logged days':' on average'} since ${fmtDay(from)} ${from.slice(0,4)}`:`No ${t.name.toLowerCase()} logged yet`}
-const chart=`<div class="card"><p class="finding">${esc(finding)}</p>${colsChart(pts,col,ymax,ylab,xl,grid)}</div>`;
-const hy=ui.sp==='year'?ui.syear:ui.sp==='month'?+ui.smonth.slice(0,4):+today.slice(0,4);
-const wd=Array.from({length:7},()=>({s:0,n:0}));eachDay(from,to,k=>{const x=norm(t,val(dayGet(k),t));if(x!=null){const w=wdMon(k);wd[w].s+=x;wd[w].n++}});
-const wdRows=wd.map((x,i)=>{const a=x.n?x.s/x.n:null;let lb='–';if(a!=null){lb=t.type==='check'?`${Math.round(a*100)}%`:t.type==='scale'?fmtNum(a*t.max):`${fmtNum(a*(t.target||1))}${t.unit?' '+t.unit:''}`}return `<div class="mrow"><span class="nm">${WD3[i]}</span><span class="track"><b style="width:${a==null?0:Math.round(a*100)}%;background:${col}"></b></span><span class="v">${esc(lb)}</span></div>`}).join('');
-let bw=-1,bv=-1;wd.forEach((x,i)=>{if(x.n&&x.s/x.n>bv){bv=x.s/x.n;bw=i}});
-v.innerHTML=`<div class="pg">${head}${tiles}<div class="two"><div class="card"><div class="ch"><h3>Trackers</h3><span class="cnt">${esc(label)}</span></div><div class="tlist">${tlist}</div></div>${chart}</div>
-<div class="card"><div class="ch"><h3>${esc(t.name)} through ${hy}</h3></div>${heatmap(t,hy)}</div>
-<div class="card"><div class="ch"><h3>${bw>=0?`${esc(t.name)} is best on ${WDP[bw]}`:'By day of the week'}</h3><span class="cnt">${esc(label)}</span></div><div class="msum" style="margin-top:0">${wdRows}</div></div>${habCard}${wrapCard}</div>`}
+/* ---------- insights (the Stats tab): what's changed, what goes with good days, trends and records ---------- */
+const tFmt=(t,a)=>a==null?'–':t.type==='check'?`${Math.round(a*100)}%`:t.type==='scale'?fmtNum(Math.round(a*10)/10):`${fmtNum(Math.round(a*10)/10)}${t.unit?' '+t.unit:''}`;
+function tAvg(t,from,to){let n=0,s=0;eachDay(from,to,k=>{const v=val(dayGet(k),t);if(v==null)return;n++;s+=t.type==='check'?(v?1:0):+v});return n?{a:s/n,n}:{a:null,n:0}}
+/* how big a gap counts as real, per kind of tracker */
+const tTol=t=>t.type==='check'?.12:t.type==='scale'?(t.max||5)*.08:Math.max(.25,(t.target||1)*.1);
+function weekCompare(){const t=TODAY(),w0=pStart('week',t),w1=addDays(w0,-7),d=Math.round((parseK(t)-parseK(w0))/864e5),e1=addDays(w1,d);
+const rows=[];const sc=(a,b)=>{let s=0,n=0;eachDay(a,b,k=>{const x=dayScore(dayGet(k));if(x!=null){s+=x;n++}});return n?s/n:null};
+const s0=sc(w0,t),s1=sc(w1,e1);if(s0!=null||s1!=null)rows.push(['Day score',s0,s1,x=>x==null?'–':Math.round(x*100)+'%',.03]);
+const td=(a,b)=>{let n=0;eachDay(a,b,k=>{const dd=dayGet(k);if(dd)n+=dd.t.filter(x=>x.d&&!x.m).length});return n};rows.push(['To-dos done',td(w0,t),td(w1,e1),x=>String(x),.5]);
+const hs=habitsActive();if(hs.length){const hd=(a,b)=>{let n=0;for(const h of hs){const L=hLog(h);eachDay(a,b,k=>{n+=L[k]||0})}return n};rows.push(['Habit check-ins',hd(w0,t),hd(w1,e1),x=>String(x),.5])}
+const wos=(a,b)=>FT('wo').items.filter(w=>w.end&&(k=>k>=a&&k<=b)(ymd(new Date(w.start)))).length,km=(a,b)=>FT('runs').items.filter(r=>r.date>=a&&r.date<=b).reduce((x,r)=>x+(+r.km||0),0);
+if(FT('wo').items.length)rows.push(['Workouts',wos(w0,t),wos(w1,e1),x=>String(x),.5]);if(FT('runs').items.length)rows.push(['Distance run',km(w0,t),km(w1,e1),x=>fmtNum(Math.round(x*10)/10)+' km',.2]);
+const ser=wtSeries();if(ser.length>2){const at=k=>{const x=ser.filter(s=>s.date<=k).at(-1);return x?x.tr:null};const a=at(t),b=at(e1);if(a!=null&&b!=null)rows.push(['Weight trend',a,b,x=>x==null?'–':kgs(x),.1,true])}
+return `<div class="card"><div class="ch"><h3>This week so far</h3><span class="cnt">vs the same days last week</span></div><div class="wkc">${rows.map(([lb,a,b,f,tol,neutral])=>{const df=a!=null&&b!=null?a-b:0,dir=Math.abs(df)<tol?0:Math.sign(df);
+return `<div class="wkr"><span class="nm">${lb}</span><b>${esc(f(a))}</b><span class="wka ${dir&&!neutral?(dir>0?'up':'dn'):''}">${dir?(dir>0?'▲':'▼'):'='} <span class="muted">${esc(f(b))}</span></span></div>`}).join('')}</div></div>`}
+/* compare a tracker on days with something against days without it; only shows clear gaps with enough days each side */
+function goesWith(){const t=TODAY(),from=addDays(t,-179),ts=trks(),out=[],MIN=15;
+const test=(label,has,tr)=>{let a=0,na=0,b=0,nb=0;eachDay(from,t,k=>{const d=dayGet(k),v=val(d,tr);if(v==null)return;const h=has(k,d);if(h==null)return;const x=tr.type==='check'?(v?1:0):+v;if(h){a+=x;na++}else{b+=x;nb++}});
+if(na<MIN||nb<MIN)return;const A=a/na,B=b/nb,size=Math.abs(A-B)/tTol(tr);if(size<1.5)return;out.push({size,txt:`${label}, ${tr.name.toLowerCase()} ${tr.type==='check'?'is a yes on':'averages'} <b>${tFmt(tr,A)}</b>${tr.type==='check'?' of days':''}, against ${tFmt(tr,B)} otherwise`,c:tr.c,n:na+nb})};
+for(const h of habitsActive()){if(h.per!=='day'&&h.per!=='week')continue;const L=hLog(h),st=hStart(h,L),NA=hNAs(h);for(const tr of ts)test(`On days you ${h.name.charAt(0).toLowerCase()+h.name.slice(1)}`,k=>k<st||NA.has(k)?null:!!L[k],tr)}
+for(const x of ts){if(x.type!=='number'&&x.type!=='check')continue;let thr;if(x.type==='number'){const vs=[];eachDay(from,t,k=>{const v=val(dayGet(k),x);if(v!=null)vs.push(+v)});if(vs.length<2*MIN)continue;vs.sort((a,b)=>a-b);thr=vs[Math.floor(vs.length/2)]}
+for(const y of ts){if(y===x)continue;test(x.type==='check'?`When ${x.name.toLowerCase()} is a yes`:`With ${x.name.toLowerCase()} of ${fmtNum(thr)}${x.unit?' '+x.unit:''} or more`,(k,d)=>{const v=val(d,x);return v==null?null:x.type==='check'?!!v:v>=thr},y)}}
+const woD=new Set(FT('wo').items.filter(w=>w.end).map(w=>ymd(new Date(w.start)))),runD=new Set(FT('runs').items.map(r=>r.date)),fitFrom=[...woD,...runD].sort()[0];
+if(fitFrom)for(const tr of ts)test('On days you work out or run',k=>k<fitFrom?null:woD.has(k)||runD.has(k),tr);
+out.sort((a,b)=>b.size-a.size);const seen=new Set(),top=[];for(const o of out){if(top.length>=4)break;if(seen.has(o.txt.split(',')[0]))continue;seen.add(o.txt.split(',')[0]);top.push(o)}
+return `<div class="card"><div class="ch"><h3>What goes with good days</h3><span class="cnt">last 6 months</span></div>${top.length?`<ul class="gwl">${top.map(o=>`<li><i class="dot" style="background:var(--c${o.c})"></i><span>${o.txt}.</span></li>`).join('')}</ul><p class="meta">Patterns, not proof: each one compares at least ${MIN} days on both sides.</p>`:`<p class="muted">Nothing stands out yet. This needs a few weeks of scores alongside your habits, workouts or runs.</p>`}</div>`}
+function sparkSVG(vals,col){const pts=vals.map((v,i)=>[i,v]).filter(p=>p[1]!=null);if(pts.length<2)return '<span class="spk"></span>';const lo=Math.min(...pts.map(p=>p[1])),hi=Math.max(...pts.map(p=>p[1])),r=hi-lo||1,W=120,H=32,n=vals.length-1;
+const xy=([i,v])=>`${(i/n*(W-6)+3).toFixed(1)},${(H-4-(v-lo)/r*(H-8)).toFixed(1)}`;const last=pts.at(-1);
+return `<svg class="spk" viewBox="0 0 ${W} ${H}" aria-hidden="true"><polyline points="${pts.map(xy).join(' ')}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${xy(last).split(',')[0]}" cy="${xy(last).split(',')[1]}" r="3" fill="${col}"/></svg>`}
+function trends(){const t=TODAY(),w0=pStart('week',t),ws=range(0,11).map(i=>addDays(w0,-7*(11-i)));
+const rows=trks().map(tr=>{const v=ws.map(k=>tAvg(tr,k,addDays(k,6)).a);const a=tAvg(tr,addDays(t,-27),t),b=tAvg(tr,addDays(t,-55),addDays(t,-28));
+let s='';if(a.n>=7&&b.n>=7){const df=a.a-b.a;s=Math.abs(df)<tTol(tr)?`steady at ${tFmt(tr,a.a)}`:`${df>0?'up':'down'} from ${tFmt(tr,b.a)} to ${tFmt(tr,a.a)}`}else if(a.n)s=`${tFmt(tr,a.a)} lately`;else s='nothing logged lately';
+return `<button class="trw" data-a="tr-open" data-id="${esc(tr.id)}"><span class="nm"><i class="dot" style="background:var(--c${tr.c})"></i>${esc(tr.name)}</span>${sparkSVG(v,`var(--c${tr.c})`)}<span class="trs">${esc(s)}</span></button>`});
+return rows.length?`<div class="card"><div class="ch"><h3>Trends</h3><span class="cnt">last 12 weeks</span></div><div class="trl">${rows.join('')}</div></div>`:''}
+function records(){const T=[];const tile=(l,v,s)=>T.push(`<div class="tile"><div class="l">${l}</div><div class="v sm">${v}</div><div class="s">${s}</div></div>`);
+const logRun=curRun(hasEntry);if(logRun>1)tile('Logging streak',plural(logRun,'day'),'in a row, still going');
+let hb=null;for(const h of habitsActive()){const s=hStats(h);if(s.best&&(!hb||s.best>hb.s.best))hb={h,s}}if(hb)tile('Best habit streak',plural(hb.s.best,perOf(hb.h)[0]),esc(hb.h.name));
+let bw=null;const t=TODAY();for(let k=pStart('week',t);k>=addDays(t,-730);k=addDays(k,-7)){let s=0,n=0;eachDay(k,addDays(k,6),x=>{const v=dayScore(dayGet(x));if(v!=null){s+=v;n++}});if(n>=4&&(!bw||s/n>bw.v))bw={k,v:s/n}}
+if(bw)tile('Best week',Math.round(bw.v*100)+'%',`day score, week of ${esc(fmtShort(bw.k))}`);
+const rs=FT('runs').items;if(rs.length){const lg=rs.reduce((a,r)=>(+r.km>(+a.km||0)?r:a),{});tile('Longest run',fmtNum(+lg.km)+' km',esc(fmtShort(lg.date)));const p5=rs.filter(r=>r.km>=5&&r.sec).sort((a,b)=>a.sec/a.km-b.sec/b.km)[0];if(p5)tile('Fastest 5k pace',fmtDur(p5.sec/p5.km*5),esc(fmtShort(p5.date)))}
+let lift=null;for(const w of woDone())for(const x of w.ex||[]){const e=exOf(x.ex);if(e.k!=='wr')continue;for(const s of x.sets)if(s.done&&(!lift||e1rm(s)>lift.v))lift={v:e1rm(s),e,s}}if(lift)tile('Strongest lift',esc(lift.e.t),`${esc(setTxt(lift.e,lift.s))}`);
+return T.length?`<div class="card"><div class="ch"><h3>Records</h3></div><div class="tiles">${T.join('')}</div></div>`:''}
+function viewStats(v){const t=TODAY(),y=ui.syear&&ui.syear<=+t.slice(0,4)?ui.syear:+t.slice(0,4);
+const cm=t.slice(0,7),pmk=addMonths(cm,-1),cy=+cm.slice(0,4);
+const pix=heatGrid(y,'var(--acc)',k=>{const s=dayScore(dayGet(k));return {x:s,tip:`${fmtShort(k)}: ${s==null?'nothing logged':'day score '+Math.round(s*100)+'%'}`}},['Not logged','Low','High']);
+v.innerHTML=`<div class="pg"><div class="ph"><h2 class="serif">Insights</h2></div>${weekCompare()}${goesWith()}${trends()}${records()}
+<div class="card"><div class="ch"><h3>${y} in pixels</h3><span class="cnt">day score</span><div class="pnav"><button class="ibtn" data-a="ypix" data-d="-1" aria-label="Previous year">${ICON.l}</button><button class="ibtn" data-a="ypix" data-d="1" aria-label="Next year"${y>=cy?' disabled':''}>${ICON.r}</button></div></div>${pix}</div>
+<div class="card"><div class="ch"><h3>Wrapped</h3></div><div class="row"><button class="btn" data-a="wopen" data-k="month" data-v="${cm}">${MON[+cm.slice(5)-1]} so far</button><button class="btn" data-a="wopen" data-k="month" data-v="${pmk}">${MON[+pmk.slice(5)-1]}</button><button class="btn" data-a="wopen" data-k="year" data-v="${cy}">${cy} so far</button><button class="btn" data-a="wopen" data-k="year" data-v="${cy-1}">${cy-1}</button></div></div></div>`}
+/* one tracker in detail: this year's heatmap and its best weekdays */
+function trackerSheet2(id){const tr=trk(id);if(!tr)return;const y=+TODAY().slice(0,4),from=`${y}-01-01`,to=TODAY(),col=`var(--c${tr.c})`;
+const wd=Array.from({length:7},()=>({s:0,n:0}));eachDay(from,to,k=>{const x=norm(tr,val(dayGet(k),tr));if(x!=null){const w=wdMon(k);wd[w].s+=x;wd[w].n++}});
+const s=trackerStats(tr,from,to);
+openSheet(tr.name,`<div class="tiles"><div class="tile"><div class="l">${y}</div><div class="v sm">${esc(s.main)}</div><div class="s">${esc(s.sub)}</div></div><div class="tile"><div class="l">Best run</div><div class="v sm">${plural(bestRun(tr,from,to),'day')}</div><div class="s">this year</div></div></div>
+<h4>${y}</h4>${heatmap(tr,y)}<h4>By day of the week</h4><div class="msum">${wd.map((x,i)=>{const a=x.n?x.s/x.n:null;return `<div class="mrow"><span class="nm">${WD3[i]}</span><span class="track"><b style="width:${a==null?0:Math.round(a*100)}%;background:${col}"></b></span><span class="v">${a==null?'–':Math.round(a*100)+'%'}</span></div>`}).join('')}</div>
+<div class="acts"><button type="button" class="btn pri" data-a="close">Done</button></div>`)}
 function findingText(t,cs,ps,now,prev){if(!cs.n)return `No ${t.name.toLowerCase()} logged in ${now} yet`;
 const base=t.type==='check'?`${t.name} on ${cs.main} of logged days in ${now}`:`${t.name} averaged ${cs.main} in ${now}`;
 if(!ps.n)return base;const diff=cs.avg-ps.avg;const tol=t.type==='check'?0.03:t.type==='scale'?0.1:0.1*(t.target||1);
@@ -2217,6 +2239,7 @@ fpick:()=>pickSheet(),fwheel:()=>wheelSheet(),
 'fs-copy':()=>{const wk=fWk(),have=new Set(shopRows(wk).map(r=>r.key));let n=0;
 for(const r of shopRows(addDays(wk,-7))){if(have.has(r.key))continue;have.add(r.key);const e=Object.entries(r.parts);FD('shop').items.push({id:uid(),wk,kind:'x',n:r.n,q:e.length===1?e[0][1]:null,un:e.length===1?e[0][0]:'',done:false,u:Date.now()});n++}
 if(n)save('food/shop');render();toast(n?`Copied ${plural(n,'item')} from last week`:'Everything from last week is already on the list')},
+'tr-open':b=>trackerSheet2(b.dataset.id),ypix:b=>{const y=(ui.syear&&ui.syear<=+TODAY().slice(0,4)?ui.syear:+TODAY().slice(0,4))+ +b.dataset.d;ui.syear=Math.min(y,+TODAY().slice(0,4));render()},
 'tab-vis':b=>{const t=b.dataset.t,off=new Set(S.config.tabsOff||[]);if(off.has(t))off.delete(t);else{if(TABS.filter(x=>!off.has(x)).length<=1){toast('Keep at least one tab on');return}off.add(t)}
 S.config.tabsOff=TABS.filter(x=>off.has(x));save('meta/config');render();const on=!off.has(t);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)},
 'look-pal':b=>{setLook({palette:b.dataset.v});$$('[data-a=look-pal]').forEach(x=>{const on=x.dataset.v===b.dataset.v;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)})},
