@@ -167,16 +167,17 @@ a.btn.pri{color:var(--acc-ink)}
 .del{width:36px;height:36px;border:0;background:none;color:var(--ink2);display:grid;place-items:center;border-radius:10px;flex:none}
 .del .ic{width:18px;height:18px}
 .del.armed{width:auto;padding:0 12px;background:var(--bad);color:#fff;font-weight:700;font-size:14px}
-/* swipe a row: left deletes, right moves */
+/* swipe a row: left reveals Delete, right reveals Move, in the gap the row leaves (like email apps) */
 .todo li,.lrow{touch-action:pan-y}
-.todo li.swiping,.lrow.swiping{position:relative;transform:translateX(var(--sx));transition:none;z-index:2;border-radius:10px}
-.todo li.swback,.lrow.swback{transition:transform .2s ease}
-.todo li.swiping{background:var(--bg)}
-.todo li.sw-del,.lrow.sw-del{box-shadow:inset 0 0 0 2px var(--bad)}
-.todo li.sw-mv,.lrow.sw-mv{box-shadow:inset 0 0 0 2px var(--acc)}
-.todo li.sw-del::after,.lrow.sw-del::after,.todo li.sw-mv::after,.lrow.sw-mv::after{position:absolute;top:50%;transform:translateY(-50%);font-size:13px;font-weight:800;padding:4px 8px;border-radius:8px;pointer-events:none}
-.todo li.sw-del::after,.lrow.sw-del::after{content:"Delete";right:8px;background:var(--bad);color:#fff}
-.todo li.sw-mv::after,.lrow.sw-mv::after{content:"Move";left:8px;background:var(--acc);color:var(--acc-ink)}
+.todo li.swiping,.lrow.swiping{position:relative;z-index:2;transform:translateX(var(--sx,0px));transition:none;border-radius:10px;background:var(--swbg,var(--bg))}
+.todo li.swanim,.lrow.swanim{transition:transform .26s cubic-bezier(.2,.9,.3,1.15)}
+.swbg{position:absolute;z-index:1;display:flex;align-items:stretch;justify-content:space-between;border-radius:12px;overflow:hidden;pointer-events:none}
+.swbg button{pointer-events:auto;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:inherit;font-size:12px;font-weight:800;padding:0 14px;opacity:0;transition:opacity .15s}
+.swbg button .ic{width:20px;height:20px;stroke-width:2.2;transition:transform .18s cubic-bezier(.34,1.56,.64,1)}
+.swbg .swmv{background:var(--acc);color:var(--acc-ink)}
+.swbg .swdel{background:var(--bad);color:#fff;margin-left:auto}
+.swbg.l .swdel,.swbg.r .swmv{opacity:1}
+.swbg.go button .ic{transform:scale(1.25)}
 .mvopts{display:grid;grid-template-columns:repeat(auto-fill,minmax(9em,1fr));gap:8px}
 .mvopts .btn{justify-content:flex-start}
 .mvh{margin:14px 0 8px;font-size:14px;color:var(--ink2)}
@@ -358,7 +359,7 @@ details.card[open]>summary{margin-bottom:8px}
 /* wide screens (an unfolded phone, a computer): the list of lists and the open list scroll separately */
 @media(min-width:760px){#view[data-view=lists]{overflow:hidden}#view[data-view=lists]>.pg{height:100%;padding-top:0;padding-bottom:0;grid-template-rows:minmax(0,1fr)}
 .lview{height:100%;grid-template-rows:minmax(0,1fr);align-items:stretch}
-.lview>.lnav,.lview>.lbody{overflow-y:auto;overscroll-behavior:contain;padding-top:16px;padding-bottom:16px}.lview>.lnav{position:static}}
+.lview>.lnav,.lview>.lbody{overflow-y:auto;overscroll-behavior:contain;padding-top:16px;padding-bottom:16px}.lview>.lbody{grid-auto-rows:max-content}.lview>.lnav{position:static}}
 .item .nsnip{display:block;margin-top:2px;color:var(--ink2);font-size:14px}
 .litems{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .lrow{display:flex;align-items:center;gap:10px;padding:4px 6px 4px 12px;border-radius:12px;min-height:52px;background:var(--panel)}
@@ -1185,20 +1186,34 @@ if(to.startsWith('day:')){const k=to.slice(4);dayEnsure(k).t.push({id:uid(),x:x.
 else{const key=TLK[to];S[key].items.push({id:uid(),x:x.x,d:false,u:Date.now()});save('meta/'+key);where=to==='wk'?'Work':'General';if(src.kind==='td')x.m=to==='wk'?'work':'general'}
 if(src.kind==='td')dayDone(src.k);else listDel(src.kind,src.id);
 refreshDay();toast(`Moved to ${where}`)}
-/* swipe gesture on to-do rows and list rows */
-(()=>{let row=null,sx=0,sy=0,dx=0,state=0,pid=null;
-const rowOf=t=>{if(!t.closest||t.closest('#bed,.chk,.del,.grip,.cctl,.sbtn,input,form'))return null;const r=t.closest('.todo li[data-id],#lrows>li.lrow[data-id]');
+/* swipe gesture on to-do rows and list rows: drag past a short point (with some give after it), let go, and the row stays open showing a button in the gap */
+(()=>{const OPEN=84,TRIG=56;let row=null,sx=0,sy=0,dx=0,base=0,state=0,pid=null,bg=null,open=null,over=false;
+const TRASH='<svg class="ic" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/></svg>',MOVE='<svg class="ic" viewBox="0 0 24 24"><path d="M4 12h14M13 6.5l5.5 5.5-5.5 5.5"/></svg>';
+const rowOf=t=>{if(!t.closest||t.closest('#bed,.chk,.del,.grip,.cctl,.sbtn,input,form,.swbg'))return null;const r=t.closest('.todo li[data-id],#lrows>li.lrow[data-id]');
 if(!r||r.classList.contains('moved')||r.classList.contains('ticking')||r.closest('.sorting'))return null;if(r.classList.contains('lrow')){const l=S&&S.lists[ui.list];if(!l||lType(l)==='count')return null}return r};
-const reset=()=>{if(!row)return;const r=row;r.classList.add('swback');r.style.setProperty('--sx','0px');r.classList.remove('sw-del','sw-mv');setTimeout(()=>r.classList.remove('swiping','swback'),220);row=null;state=0};
-D.addEventListener('pointerdown',e=>{if(e.button>0)return;row=rowOf(e.target);if(!row)return;sx=e.clientX;sy=e.clientY;dx=0;state=0;pid=e.pointerId});
+const srcOf=r=>{if(r.classList.contains('lrow'))return {kind:'li',list:ui.list,id:r.dataset.id};const b=$('.del',r);return b?{kind:b.dataset.a.split('-')[0],id:r.dataset.id,k:b.dataset.k||ui.sel}:null};
+const solid=el=>{for(let e=el.parentElement;e;e=e.parentElement){const c=getComputedStyle(e).backgroundColor;if(c&&c!=='transparent'&&!/rgba\(.*,\s*0\)$/.test(c))return c}return getComputedStyle(D.body).backgroundColor};
+function mkBg(r){const ul=r.parentElement;if(getComputedStyle(ul).position==='static')ul.style.position='relative';const g=D.createElement('div');g.className='swbg';
+g.style.cssText=`top:${r.offsetTop}px;left:${r.offsetLeft}px;width:${r.offsetWidth}px;height:${r.offsetHeight}px`;
+g.innerHTML=`<button type="button" class="swmv" style="width:${OPEN}px">${MOVE}Move</button><button type="button" class="swdel" style="width:${OPEN}px">${TRASH}Delete</button>`;
+ul.insertBefore(g,r);if(!r.classList.contains('lrow'))r.style.setProperty('--swbg',solid(r));
+const act=del=>{const src=srcOf(r);close(true);if(!src)return;haptic();if(del){if(src.kind==='li'){const l=S.lists[src.list];if(l)liDelete(l,src.id)}else todoDelete(src.kind,src.id,src.k)}else moveSheet(src)};
+$('.swdel',g).addEventListener('click',e=>{e.stopPropagation();act(true)});$('.swmv',g).addEventListener('click',e=>{e.stopPropagation();act(false)});return g}
+const place=(r,x,anim)=>{r.classList.toggle('swanim',!!anim);r.style.setProperty('--sx',x+'px')};
+function close(now){const o=open||(row&&state===1?{r:row,g:bg}:null);open=null;if(!o)return;const {r,g}=o;if(!r.isConnected){g&&g.remove();return}
+place(r,0,!now);setTimeout(()=>{r.classList.remove('swiping','swanim');r.style.removeProperty('--sx');r.style.removeProperty('--swbg');g&&g.remove()},now?0:270)}
+/* give: full speed up to the trigger point, then a third as fast */
+const give=m=>{const a=Math.abs(m),v=a<=TRIG?a:TRIG+(a-TRIG)*.35;return Math.sign(m)*Math.min(v,OPEN+60)};
+D.addEventListener('pointerdown',e=>{if(e.button>0)return;if(open&&!(e.target.closest&&e.target.closest('.swbg'))){const was=open.r;const r=rowOf(e.target);if(r!==was){close();if(!r)return}else{row=r;base=parseFloat(r.style.getPropertyValue('--sx'))||0;sx=e.clientX;sy=e.clientY;dx=0;state=0;pid=e.pointerId;bg=open.g;open=null;return}}
+row=rowOf(e.target);if(!row)return;sx=e.clientX;sy=e.clientY;dx=0;base=0;state=0;pid=e.pointerId;bg=null;over=false});
 D.addEventListener('pointermove',e=>{if(!row||e.pointerId!==pid)return;const mx=e.clientX-sx,my=e.clientY-sy;
-if(!state){if(Math.abs(my)>10&&Math.abs(my)>Math.abs(mx)){row=null;return}if(Math.abs(mx)>14&&Math.abs(mx)>Math.abs(my)*1.4){if(row.closest('.sorting')){row=null;return}state=1;row.classList.add('swiping')}else return}
-dx=mx;const w=row.offsetWidth,lim=Math.min(110,w*.3);row.style.setProperty('--sx',Math.max(-w*.6,Math.min(w*.6,dx))+'px');row.classList.toggle('sw-del',dx<-lim);row.classList.toggle('sw-mv',dx>lim)});
-const up=e=>{if(!row||e.pointerId!==pid)return;if(state!==1){row=null;return}const r=row,w=r.offsetWidth,lim=Math.min(110,w*.3),d=dx;dragJust=Date.now();reset();
-if(Math.abs(d)<=lim||e.type==='pointercancel')return;
-let src;if(r.classList.contains('lrow'))src={kind:'li',list:ui.list,id:r.dataset.id};else{const b=$('.del',r);if(!b)return;src={kind:b.dataset.a.split('-')[0],id:r.dataset.id,k:b.dataset.k||ui.sel}}
-haptic();if(d<0){if(src.kind==='li'){const l=S.lists[src.list];if(l)liDelete(l,src.id)}else todoDelete(src.kind,src.id,src.k)}else moveSheet(src)};
+if(!state){if(Math.abs(my)>10&&Math.abs(my)>Math.abs(mx)){if(base){open={r:row,g:bg}}row=null;return}if(Math.abs(mx)>8&&Math.abs(mx)>Math.abs(my)*1.2){if(row.closest('.sorting')){row=null;return}state=1;row.classList.add('swiping');if(!bg)bg=mkBg(row)}else return}
+dx=give(base+mx);place(row,dx);bg.classList.toggle('l',dx<0);bg.classList.toggle('r',dx>0);const o=Math.abs(dx)>=TRIG;if(o!==over){over=o;bg.classList.toggle('go',o);if(o)haptic()}});
+const up=e=>{if(!row||e.pointerId!==pid)return;const r=row,g=bg;row=null;if(state!==1){if(base){open={r,g};close();dragJust=Date.now()}return}dragJust=Date.now();
+if(Math.abs(dx)<TRIG||e.type==='pointercancel'){open={r,g};close();return}
+place(r,dx<0?-OPEN:OPEN,true);open={r,g}};
 D.addEventListener('pointerup',up);D.addEventListener('pointercancel',up);
+D.addEventListener('scroll',e=>{if(open&&!(e.target.closest&&e.target.closest('.sheet')))close()},true);
 D.addEventListener('touchmove',e=>{if(row&&state===1&&e.cancelable)e.preventDefault()},{passive:false})})();
 function saveMigrated(){if(mode==='example')return migrated.clear();migrated.forEach(id=>{if(S.lists[id])save('lists/'+id)});migrated.clear()}
 function pruneDone(){if(!S||mode==='example'||mode==='loading')return;const now=Date.now(),old=now-7*864e5;
